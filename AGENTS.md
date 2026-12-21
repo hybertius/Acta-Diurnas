@@ -27,6 +27,10 @@ describe how things are here; they are not orders.
   restores into the other. Separation is in the browser, portability in the file.
 - The pile's drift note (`src/scripts/app.js:1041`, covered by
   `tests/stoneDrift.test.mjs`) exists here and not yet on the live app.
+  - *Dated 2026-12-21:* written before the port. `cc35652` was cherry-picked onto
+    the live app's `master` as `8e92859`, tests green there unchanged, so the
+    drift note is no longer what separates the two. What separates them is the
+    `acta-diurnas.` namespace and the fact that this copy publishes on its own.
 
 ## Running and checking
 
