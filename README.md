@@ -52,6 +52,12 @@ the live app still fails loudly until this is carried over too.
 pushed, so this paragraph still describes a live difference until he ships it. What will belong to
 this copy alone either way is the `acta-diurnas.` storage prefix above.
 
+*Dated 2026-12-21, later still:* the live app has all of it now. `8e92859` was pushed there, the
+guard and the gone-source work followed from this copy as `5becda3`, `ccfd2ae` and `4dc8a83`, and
+the publish run of 2026-12-21 deployed the site. Nothing about a kept stone differs between the two
+instances any more; what stays this copy's own is the `acta-diurnas.` storage prefix and its
+separate publish address.
+
 Running it is unchanged: `python -m http.server` and open `/src/`, with
 `node --test tests/reliability.test.mjs` for the checks. Publishing is the same
 [publish-static workflow](.github/workflows/publish-static.yml), dispatched from this repository's
