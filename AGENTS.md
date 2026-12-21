@@ -12,6 +12,22 @@ describe how things are here; they are not orders.
 - Everything a visitor keeps stays in that browser's `localStorage`; nothing is
   sent anywhere.
 
+## This copy
+
+- This repository is `Acta-Diurnas`, a free-running copy of `Acta-Diurna`.
+  `origin` is the copy and `upstream` is the live app, so a push here cannot
+  reach the site visitors land on. Nothing in this copy is pushed to `upstream`.
+- Visitor stores use the `acta-diurnas.` key prefix. GitHub Pages serves every
+  project site from one host and a browser namespaces `localStorage` by origin,
+  not by path, so without the prefix `/Acta-Diurna/` and `/Acta-Diurnas/` would
+  share one pile. The legacy `training-planner.` key keeps its name because it
+  is read as a migration source, not written to.
+- Backup formats stay identical to the live app — `acta-diurna-backup` version 3
+  and `acta-diurna-writing` version 1 — so a file exported from either site
+  restores into the other. Separation is in the browser, portability in the file.
+- The pile's drift note (`src/scripts/app.js:1041`, covered by
+  `tests/stoneDrift.test.mjs`) exists here and not yet on the live app.
+
 ## Running and checking
 
 - Tests: `node --test tests/reliability.test.mjs` (Node 24, no install step).

@@ -2,13 +2,13 @@ import { plannerDomain as domain } from "./domain.js";
 import { renderWeeklySummary } from "./weekly-summary.js";
 import { locales, translate } from "./locale.js";
 
-const PLANS_STORAGE_KEY = "acta-diurna.plans.v1";
-const ACTIVITIES_STORAGE_KEY = "acta-diurna.activities.v1";
+const PLANS_STORAGE_KEY = "acta-diurnas.plans.v1";
+const ACTIVITIES_STORAGE_KEY = "acta-diurnas.activities.v1";
 const LEGACY_PLANS_STORAGE_KEY = "training-planner.scheduled-activities.v1";
-const STONES_STORAGE_KEY = "acta-diurna.stones.v1";
-const LOCALE_STORAGE_KEY = "acta-diurna.locale.v1";
-const DRAFT_STORAGE_KEY = "acta-diurna.draft.v1";
-const FIRE_STORAGE_KEY = "acta-diurna.fire.v1";
+const STONES_STORAGE_KEY = "acta-diurnas.stones.v1";
+const LOCALE_STORAGE_KEY = "acta-diurnas.locale.v1";
+const DRAFT_STORAGE_KEY = "acta-diurnas.draft.v1";
+const FIRE_STORAGE_KEY = "acta-diurnas.fire.v1";
 const FIRE_WINDOW_DAYS = 7;
 const landings = [
   {

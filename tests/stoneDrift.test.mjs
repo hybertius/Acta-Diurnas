@@ -23,8 +23,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
-const STONES_KEY = "acta-diurna.stones.v1";
-const LOCALE_KEY = "acta-diurna.locale.v1";
+const STONES_KEY = "acta-diurnas.stones.v1";
+const LOCALE_KEY = "acta-diurnas.locale.v1";
 const source = (file) => readFileSync(new URL(`../src/scripts/${file}`, import.meta.url), "utf8");
 
 const appSource = [

@@ -13,6 +13,39 @@ browser's `localStorage`; nothing is sent anywhere.
 
 *Current state verified against the code on 2026-12-20.*
 
+## This instance · Acta-Diurnas
+
+This repository is a free-running copy of [Acta Diurna](https://github.com/hybertius/Acta-Diurna),
+published at its own address: <https://hybertius.github.io/Acta-Diurnas/>. It exists so the app
+can be changed in public without touching the site visitors land on from the Cairns. The live
+repository is the `upstream` remote here, and `origin` is this one.
+
+Two things make it a separate instance rather than a mirror.
+
+**Its own storage.** GitHub Pages serves every project site from one host, and a browser
+namespaces `localStorage` by origin rather than by path — so `/Acta-Diurna/` and `/Acta-Diurnas/`
+would otherwise read one shared pile. Every store here carries the `acta-diurnas.` prefix, declared
+at `src/scripts/app.js:5-11`. The legacy `training-planner.scheduled-activities.v1` key keeps its
+name because it is a migration source rather than a place to write. A visitor arrives with an empty
+pile on each site, and neither site can overwrite the other.
+
+**Backups still cross over.** The file format is untouched: `acta-diurna-backup` version 3 and
+`acta-diurna-writing` version 1 are what both instances write and accept, so a pile exported from
+one restores into the other. Portability lives in the file; separation lives in the browser.
+
+One behaviour here is not on the live site yet. A kept stone compares itself with the landing it came
+from: `text` on a saved stone is written once, at keep time, and never rewritten, so the copy *is*
+the wording of that day. When the archive page says something different now, the pile says so under
+the stone instead of letting two screens disagree quietly. The check is one line at
+`src/scripts/app.js:1041`, and `tests/stoneDrift.test.mjs` covers it in both languages. Stones kept
+before the change gain the note on the next visit — nothing is migrated, nothing is rewritten, and a
+source page that has gone away entirely still fails loudly the way it always did.
+
+Running it is unchanged: `python -m http.server` and open `/src/`, with
+`node --test tests/reliability.test.mjs` for the checks. Publishing is the same
+[publish-static workflow](.github/workflows/publish-static.yml), dispatched from this repository's
+Actions tab with Pages set to GitHub Actions as its source.
+
 ## The five paths
 
 - **Home / Dagen** — a small landing: three attributed Cairns excerpts, manual

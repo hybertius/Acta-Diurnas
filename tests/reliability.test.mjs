@@ -7,12 +7,12 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { runInNewContext } from "node:vm";
 
-const PLANS_KEY = "acta-diurna.plans.v1";
-const ACTIVITIES_KEY = "acta-diurna.activities.v1";
+const PLANS_KEY = "acta-diurnas.plans.v1";
+const ACTIVITIES_KEY = "acta-diurnas.activities.v1";
 const LEGACY_KEY = "training-planner.scheduled-activities.v1";
-const STONES_KEY = "acta-diurna.stones.v1";
-const DRAFT_KEY = "acta-diurna.draft.v1";
-const FIRE_KEY = "acta-diurna.fire.v1";
+const STONES_KEY = "acta-diurnas.stones.v1";
+const DRAFT_KEY = "acta-diurnas.draft.v1";
+const FIRE_KEY = "acta-diurnas.fire.v1";
 const source = (file) => readFileSync(new URL(`../src/scripts/${file}`, import.meta.url), "utf8");
 const appSource = [
   source("locale.js").replace("export { locales, messages, translate };", ""),
@@ -177,7 +177,7 @@ function assertUnloadWarning(tab, expected) {
 
 for (const locale of ["en", "sv"]) {
   test(`${locale}: general planner saves arbitrary words with an optional time and notes`, async () => {
-    const browser = createBrowser(); browser.values.set("acta-diurna.locale.v1", locale);
+    const browser = createBrowser(); browser.values.set("acta-diurnas.locale.v1", locale);
     const tab = openTab(browser); tab.show("planner");
     const fields = { title: "  Draw a plupp 中文 𝄞  ", date: "2026-12-08", time: "", notes: "First line\n  keep these spaces." };
     await tab.submitPlan(fields);
@@ -190,7 +190,7 @@ for (const locale of ["en", "sv"]) {
     assertUnloadWarning(tab, false);
   });
   test(`${locale}: every screen renders without missing translations`, () => {
-    const browser = createBrowser(); browser.values.set("acta-diurna.locale.v1", locale);
+    const browser = createBrowser(); browser.values.set("acta-diurnas.locale.v1", locale);
     store(browser, PLANS_KEY, [plan("one", { time: null, notes: "Keep these words" })]);
     const tab = openTab(browser);
     for (const screen of ["home", "planner", "pile", "write", "paths", "fire"]) {
@@ -217,7 +217,7 @@ test("typing, navigation and language changes preserve both unfinished forms wit
   assert.equal(tab.state.planDraft.title, "A private plan 中文"); assert.equal(tab.state.draft, "A separate unfinished stone");
   assert.equal(browser.values.has(PLANS_KEY), false); assert.equal(browser.values.has(STONES_KEY), false);
   assertUnloadWarning(tab, true);
-  assert.ok(browser.writes.every(({ key }) => key === "acta-diurna.locale.v1"));
+  assert.ok(browser.writes.every(({ key }) => key === "acta-diurnas.locale.v1"));
 });
 
 test("general plans have independent identities even at the same date and time", async () => {
@@ -356,7 +356,7 @@ test("navigation and history cancel removal without saving unfinished entries", 
 
 for (const locale of ["en", "sv"]) {
   test(`${locale}: migration preserves every legacy activity, date, time and original collection`, async () => {
-    const browser = createBrowser(); browser.values.set("acta-diurna.locale.v1", locale);
+    const browser = createBrowser(); browser.values.set("acta-diurnas.locale.v1", locale);
     const originals = ["cycle", "walk", "cross-trainer", "bodyweight"].map((id, index) => legacy(id, `${10 + index}:30`)); store(browser, LEGACY_KEY, originals);
     const raw = browser.values.get(LEGACY_KEY); const tab = openTab(browser); await settle();
     const converted = saved(browser, PLANS_KEY); assert.equal(converted.length, 4); assert.equal(browser.values.get(LEGACY_KEY), raw);
@@ -551,11 +551,11 @@ test("language changes preserve personal plan titles, words and all saved collec
   const browser = createBrowser(); store(browser, PLANS_KEY, [plan("one", { title: "My untranslated title" })]); store(browser, STONES_KEY, [stone("one", "Original words")]); const tab = openTab(browser); tab.show("planner");
   const before = [...browser.values]; tab.state.planDraft.notes = "Own notes"; tab.state.draft = "Own writing"; tab.changeLocale("sv");
   assert.equal(tab.state.planDraft.notes, "Own notes"); assert.equal(tab.state.draft, "Own writing"); assert.match(tab.root.innerHTML, /My untranslated title/);
-  assert.deepEqual([...browser.values].filter(([key]) => key !== "acta-diurna.locale.v1"), before);
+  assert.deepEqual([...browser.values].filter(([key]) => key !== "acta-diurnas.locale.v1"), before);
 });
 
 test("unknown saved locales and failed locale saves remain usable", () => {
-  const browser = createBrowser(); browser.values.set("acta-diurna.locale.v1", "unknown"); const tab = openTab(browser); assert.equal(tab.state.locale, "en");
+  const browser = createBrowser(); browser.values.set("acta-diurnas.locale.v1", "unknown"); const tab = openTab(browser); assert.equal(tab.state.locale, "en");
   browser.failWrites = true; tab.changeLocale("sv"); assert.equal(tab.state.locale, "sv"); assert.equal(tab.state.localeWarning, "locale.saveWarning");
 });
 
@@ -626,7 +626,7 @@ test("unknown routes return to Home and removed training routes are not kept as 
 
 for (const locale of ["en", "sv"]) {
   test(`${locale}: keeping an activity preserves fields without scheduling a plan`, async () => {
-    const browser = createBrowser(); browser.values.set("acta-diurna.locale.v1", locale); const tab = openTab(browser); tab.show("planner");
+    const browser = createBrowser(); browser.values.set("acta-diurnas.locale.v1", locale); const tab = openTab(browser); tab.show("planner");
     tab.state.planDraft = { title: "  Drawing 中文  ", date: "", time: "", notes: "Pencils\n  usual notes" }; const draft = plain(tab.state.planDraft);
     await tab.click("keep-activity"); const [item] = saved(browser, ACTIVITIES_KEY);
     assert.deepEqual({ ...item, id: "id" }, { id: "id", title: draft.title, notes: draft.notes }); assert.deepEqual(plain(tab.state.planDraft), draft);
