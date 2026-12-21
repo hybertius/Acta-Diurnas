@@ -41,6 +41,12 @@ the stone instead of letting two screens disagree quietly. The check is one line
 before the change gain the note on the next visit — nothing is migrated, nothing is rewritten, and a
 source page that has gone away entirely still fails loudly the way it always did.
 
+*Dated 2026-12-21, later the same day, this copy only:* a source page that has gone away no longer
+fails the pile. That stone keeps its words and carries a quiet note of its own (`pile.gone`) saying
+the page is no longer in the archive; the rest of the pile, saving and backups carry on, and only a
+stone whose stored shape is broken still stops the read. `tests/goneSource.test.mjs` covers it, and
+the live app still fails loudly until this is carried over too.
+
 *Written 2026-12-21, before the change went onto the live app.* The same change is committed as
 `8e92859` on the live app's `master` in Sloth's local clone, held there for his review rather than
 pushed, so this paragraph still describes a live difference until he ships it. What will belong to

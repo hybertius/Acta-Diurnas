@@ -33,6 +33,11 @@ describe how things are here; they are not orders.
     note the shipped site still lacks the drift line. What separates the two
     instances once it lands is the `acta-diurnas.` namespace and this copy
     publishing on its own, not the behaviour under a kept stone.
+- When a kept stone's source page is gone, this copy degrades by that stone rather
+  than the pile: the stone keeps its words and shows `pile.gone` in the visitor's
+  language (`src/scripts/app.js:1045`, `tests/goneSource.test.mjs`), and saving,
+  backups and the rest of the pile carry on. Added 2026-12-21; the live app still
+  treats a missing source as fatal.
 
 ## Running and checking
 
