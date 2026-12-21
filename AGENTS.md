@@ -28,9 +28,11 @@ describe how things are here; they are not orders.
 - The pile's drift note (`src/scripts/app.js:1041`, covered by
   `tests/stoneDrift.test.mjs`) exists here and not yet on the live app.
   - *Dated 2026-12-21:* written before the port. `cc35652` was cherry-picked onto
-    the live app's `master` as `8e92859`, tests green there unchanged, so the
-    drift note is no longer what separates the two. What separates them is the
-    `acta-diurnas.` namespace and the fact that this copy publishes on its own.
+    the live app's `master` as `8e92859`, tests green there unchanged, and left
+    unpushed for Sloth's review — so as of this note the shipped site still lacks
+    the drift line. What separates the two instances once it lands is the
+    `acta-diurnas.` namespace and this copy publishing on its own, not the
+    behaviour under a kept stone.
 
 ## Running and checking
 

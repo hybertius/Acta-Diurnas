@@ -41,9 +41,10 @@ the stone instead of letting two screens disagree quietly. The check is one line
 before the change gain the note on the next visit — nothing is migrated, nothing is rewritten, and a
 source page that has gone away entirely still fails loudly the way it always did.
 
-*Written 2026-12-21, before the port.* The same change now sits on the live app's `master` as `8e92859`, so this
-paragraph describes a difference that has closed; the live site shows it once Sloth starts its publish run.
-What still belongs to this copy alone is the `acta-diurnas.` storage prefix above.
+*Written 2026-12-21, before the port.* The same change is committed as `8e92859` on the live app's `master` in
+Sloth's local clone, held there for his review rather than pushed, so this paragraph still describes a live
+difference until he ships it. What will belong to this copy alone either way is the `acta-diurnas.` storage
+prefix above.
 
 Running it is unchanged: `python -m http.server` and open `/src/`, with
 `node --test tests/reliability.test.mjs` for the checks. Publishing is the same
