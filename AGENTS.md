@@ -69,6 +69,17 @@ describe how things are here; they are not orders.
   when started by hand on `master`, and Sloth starts it.
 - Only the files listed in `tools/prepare-static.mjs` are published; `docs/`,
   `tests/` and this file stay in the repository.
+- *(Dated note, 2026-12-22: name the repository with `--repo` on every `gh` call
+  made from this folder. `git` and `gh` do not agree on which remote to use.
+  `git push origin master` here can only reach Acta-Diurnas, but `gh` chooses a
+  remote itself, and this copy has two: `origin` is Acta-Diurnas, `upstream` is
+  the live Acta-Diurna. On 2026-12-22 a
+  `gh workflow run publish-static.yml --ref master` typed in this folder started
+  a run on `upstream` — the live app. It was cancelled while its `deploy` job
+  still had no steps recorded, so `actions/deploy-pages` never ran and nothing
+  was republished; that run also pointed at the commit the live site was already
+  serving, which is the only reason the mistake had no visible effect. A
+  workflow run reaches visitors the way a push here does not.)*
 
 ## How the docs are kept
 
