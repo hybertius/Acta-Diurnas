@@ -9,6 +9,9 @@ describe how things are here; they are not orders.
   dependencies and no server. The default branch is `master`.
 - One of four public surfaces: the L.O.R.E. Cairns archive, its wiki, the
   gallery, and this app.
+  - *(Dated 2026-12-22: that count still describes the destinations a visitor is
+    routed between. `Acta-Three` and this copy are published siblings of the app,
+    each with its own storage prefix — not new surfaces. Sloth's call.)*
 - Everything a visitor keeps stays in that browser's `localStorage`; nothing is
   sent anywhere.
 
@@ -45,10 +48,38 @@ describe how things are here; they are not orders.
   treats a missing source as fatal.
   - *Dated 2026-12-21, later:* carried over the same evening. The live app has
     the guard and the degradation too, deployed with it.
+- The **public log surface** arrived here on 2026-12-22 (Stage B of its rollout)
+  and is published at `https://hybertius.github.io/Acta-Diurnas/`. Twelve files
+  came from Acta-Three — three pages, three scripts, four data files, and
+  `tools/verify-public-chain.mjs` plus `tests/publicLogs.test.mjs` — copied from
+  `git show HEAD:<path>` **blob output**, not working trees, because both repos
+  run `core.autocrlf=true` and only the blob bytes are shared. That is what makes
+  the notice hash and the chain head match across the sites. The behaviour is
+  documented in `docs/public-logs.md`.
+  - The nav row sits after `</main>` in `src/index.html`, keeping this copy's own
+    `<title>` — still `Acta Diurna — A place to land` — untouched.
+  - `tools/prepare-static.mjs` lists eleven more files, so a package is 30 with
+    `.nojekyll`; `tests/reliability.test.mjs`'s `expected` array carries the same
+    30 names.
+  - `src/public-logs.chain.json` here is a replica. **Acta-Three holds the
+    master**, and the three sites stay identical by copying, never by editing a
+    sibling's chain.
+  - The composer's draft key is per site — `acta-diurnas.public-log-draft.v1` —
+    which matters because GitHub Pages serves all three from one origin and a
+    browser namespaces `localStorage` by origin, not path.
+  - *Dated 2026-12-22, later the same day:* published by the manual run
+    `51100273930` on `84ca5a1`, green, and read back over HTTP as byte-identical
+    notice/chain/keys/config with both siblings, `verifyPublicLogBundle`
+    `ok: true, count: 0`, head 64 zeros. Browser-checked live at Sloth's ask; the
+    results are logged in `docs/browser-smoke-checks.md`.
 
 ## Running and checking
 
 - Tests: `node --test tests/reliability.test.mjs` (Node 24, no install step).
+  - *(Dated 2026-12-22: five suites are here now — `reliability`, `stoneDrift`,
+    `goneSource`, plus `linkChain` and `publicLogs`. The publish workflow's
+    `prepare` job runs `reliability`, `publicLogs` and
+    `node tools/verify-public-chain.mjs --release` before it packages.)*
 - Local preview: `python -m http.server 8000` from the repository root, then
   `http://localhost:8000/src/`.
 - Interface strings live in `src/scripts/locale.js`. The English and Swedish

@@ -13,6 +13,15 @@ browser's `localStorage`; nothing is sent anywhere.
 
 *Current state verified against the code on 2026-12-20.*
 
+*(Dated 2026-12-22: past that date this copy gained the public log surface — a
+viewer, a composer, and the notice a writer consents to before offering anything —
+carried over byte-identically from Acta-Three so all three sites report one chain
+head. [docs/public-logs.md](docs/public-logs.md) describes it, and
+`tests/publicLogs.test.mjs` and `tests/linkChain.test.mjs` joined the suites. The
+"four public surfaces" above still counts the destinations a visitor is routed
+between; Acta-Three and this copy are published siblings of the app, not new
+surfaces — Sloth's call, 2026-12-22.)*
+
 ## This instance · Acta-Diurnas
 
 This repository is a free-running copy of [Acta Diurna](https://github.com/hybertius/Acta-Diurna),
