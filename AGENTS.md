@@ -172,6 +172,15 @@ on a visitor's own journey.
   was republished; that run also pointed at the commit the live site was already
   serving, which is the only reason the mistake had no visible effect. A
   workflow run reaches visitors the way a push here does not.)*
+  - *(Dated 2026-12-26: re-measured, and it still resolves to `upstream` —
+    `gh repo view --json nameWithOwner` typed in this folder answers
+    `Acta-Diurna`. This time a check that compared the resolved repository with
+    the intended one before starting anything caught it, so no run was started
+    against the live app and there was nothing to cancel. The re-based
+    `README.md` now carries the warning in its **Publishing** section as well,
+    with the `--repo "$(git remote get-url origin)"` form, so a reader who never
+    opens this file still gets it. The rule above is unchanged: name the
+    repository on every `gh` call made from here.)*
 
 ## How the docs are kept
 

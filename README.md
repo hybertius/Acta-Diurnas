@@ -208,12 +208,25 @@ requests. Only the files listed in `tools/prepare-static.mjs` are published —
 `docs/`, `tests/` and `AGENTS.md` stay in the repository. GitHub Pages takes its
 source from GitHub Actions, not from a branch.
 
-Start the run from inside this checkout, not the primary one, so it publishes
-<https://hybertius.github.io/Acta-Diurnas/> and not the app visitors land on:
+Do **not** start this copy's run from inside the checkout. This repository has
+both `origin` and `upstream`, and `gh` resolves such a checkout to the upstream
+parent — measured 2026-12-26, when `gh repo view` in here answered
+`Acta-Diurna`. A bare `gh workflow run publish-static.yml --ref master` run from
+this checkout would therefore publish the live app that visitors land on, not
+this copy.
+
+Start it from this repository's own Actions tab,
+<https://github.com/hybertius/Acta-Diurnas/actions>, or point `gh` at this
+checkout's own remote explicitly:
 
 ```
-gh workflow run publish-static.yml --ref master
+gh workflow run publish-static.yml --ref master --repo "$(git remote get-url origin)"
 ```
+
+Either way the destination is <https://hybertius.github.io/Acta-Diurnas/>. The
+two copies sit one path apart on a shared origin, which is exactly why the
+`acta-diurnas.` storage prefix exists — and why a run started against the wrong
+one is easy to make and hard to notice.
 
 The Gallery and the Wiki deploy on pushes to `main`. Each Acta release is a
 hand-started run on `master`.
